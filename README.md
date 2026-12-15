@@ -34,7 +34,7 @@ struct QuickCoWatchView: View {
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/linkexue-lkx/WatchTogetherKit.git", from: "0.1.0")
+    .package(url: "https://github.com/foreverOVOnlyou/WatchTogetherKit.git", from: "0.1.0")
 ]
 ```
 
