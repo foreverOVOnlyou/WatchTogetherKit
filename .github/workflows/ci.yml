@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and Run Offline Unit Tests (Swift 6)
+        run: swift test --enable-code-coverage
+      - name: Sensitive Information Scan
+        run: |
+          ! grep -rnE "sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|/Users/[a-zA-Z0-9._-]+/" Sources/ Tests/ Examples/
